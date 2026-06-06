@@ -1,0 +1,5 @@
+Jeśli nie przekażemy nagłówka Content-Type: application/json w żądaniu POST, serwer backendowy najprawdopodobniej nie będzie wiedział, jak zinterpretować przesłany ciąg znaków w formacie JSON. W efekcie serwer nie sparsuje danych i w kodzie backendu obiekt reprezentujący przesłane ciało żądania (np. req.body w Express.js) będzie pusty (undefined lub {}), co zazwyczaj skutkuje błędem walidacji lub zapisaniem pustego rekordu.
+
+Pole res.ok przyjmuje wartość false przy statusie 404, ponieważ jest to wbudowana w API fetch flaga logiczna, która informuje, czy odpowiedź serwera mieści się w przedziale udanych statusów HTTP od 200 do 299.
+
+Ponieważ status 404 oznacza błąd (Not Found – nie znaleziono zasobu), wykracza on poza ten przedział, co automatycznie ustawia res.ok na false. Warto pamiętać, że dla fetch błędy HTTP (takie jak 404 czy 500) są wciąż poprawnie dostarczonymi odpowiedziami z serwera, dlatego nie wywołują one bloku catch, a ich obsługę należy sprawdzać właśnie za pomocą if (!res.ok).
